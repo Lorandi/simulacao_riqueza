@@ -95,9 +95,40 @@ const etiquetaGrupo = (letra: string, extra = ''): string =>
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 <div class="wrap">
   <header class="hero">
-    <h1>Distribuição de riqueza</h1>
-    <p>Configure um cenário e veja como a riqueza muda a cada rodada.</p>
+    <div>
+      <h1>Distribuição de riqueza</h1>
+      <p>Configure um cenário e veja como a riqueza muda a cada rodada.</p>
+    </div>
+    <button id="abrir-ajuda" class="ajuda-abrir" type="button" aria-haspopup="dialog" aria-controls="modal-ajuda">Como funciona</button>
   </header>
+
+  <dialog id="modal-ajuda" class="modal modal-ajuda" aria-labelledby="ajuda-titulo">
+    <div class="ajuda-cabecalho">
+      <h2 id="ajuda-titulo">Como funciona o simulador</h2>
+      <form method="dialog">
+        <button type="submit" autofocus>Fechar</button>
+      </form>
+    </div>
+    <div class="ajuda-conteudo">
+      <section>
+        <h3>Configure o cenário</h3>
+        <p>Defina quantas pessoas vão participar e o saldo inicial médio. Ao adicionar grupos, escolha que parcela das pessoas e da riqueza inicial cada grupo recebe.</p>
+      </section>
+      <section>
+        <h3>Acompanhe as rodadas</h3>
+        <p>A cada rodada, as pessoas com saldo são sorteadas em duplas, com 50% de chance de vitória para cada integrante. Quem perde transfere o percentual escolhido sobre o menor saldo da dupla ou sobre o próprio saldo.</p>
+        <p>Se o saldo restante de quem perdeu ficar no valor de corte ou abaixo, a pessoa entrega o restante e sai da partida.</p>
+      </section>
+      <section>
+        <h3>Entenda como a partida termina</h3>
+        <p>Vence a última pessoa com saldo. Se o limite de rodadas chegar antes, vence quem tem o maior saldo naquele momento. Em caso de empate no topo, há um sorteio entre as pessoas empatadas.</p>
+      </section>
+      <section>
+        <h3>Compare os resultados</h3>
+        <p><strong>Iniciar simulação</strong> abre uma partida. <strong>Rodar experimento</strong> repete o cenário e resume as vitórias por grupo e a concentração da riqueza. A liderança indica quem tinha mais dinheiro ao fim de cada rodada.</p>
+      </section>
+    </div>
+  </dialog>
 
   <section id="config" aria-labelledby="config-titulo">
     <h2 id="config-titulo" class="sr-only">Configuração inicial</h2>
@@ -233,6 +264,11 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const iniciar = $<HTMLButtonElement>('iniciar')
+const abrirAjuda = $<HTMLButtonElement>('abrir-ajuda')
+const modalAjuda = $<HTMLDialogElement>('modal-ajuda')
+
+abrirAjuda.addEventListener('click', () => modalAjuda.showModal())
+modalAjuda.addEventListener('close', () => abrirAjuda.focus({ preventScroll: true }))
 
 let experimento: Experimento | undefined
 let ultimoRelatorio: Relatorio | undefined
